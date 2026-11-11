@@ -29,6 +29,7 @@ def test_decide_room_unknown():
 
 def test_decide_wing():
     assert proxy.decide_wing("crucible", DATA) == ("allow", "crucible")
+    assert proxy.decide_wing("agentic-perf", DATA) == ("allow", "agentic-perf")
     assert proxy.decide_wing("wing_codex", DATA) == ("agent-auto", "wing_codex")
     assert proxy.decide_wing("wing_new-agent_2", DATA) == ("agent-auto", "wing_new-agent_2")
     assert proxy.decide_wing("wing_GPT-5", DATA)[0] == "reject"      # capitalization variant
