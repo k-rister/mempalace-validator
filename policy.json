@@ -1,7 +1,19 @@
 {
   "version": 1,
   "description": "MemPalace taxonomy policy — machine source of truth for the filing validator (proxy). Prose rationale lives in the agent CLAUDE.md taxonomy section.",
-  "canonical_rooms": ["decisions", "architecture", "implementation", "testing", "workflow", "pull-requests", "reviews", "feedback", "references", "status", "diary"],
+  "canonical_rooms": [
+    "decisions",
+    "architecture",
+    "implementation",
+    "testing",
+    "workflow",
+    "pull-requests",
+    "reviews",
+    "feedback",
+    "references",
+    "status",
+    "diary"
+  ],
   "room_aliases": {
     "pull_requests": "pull-requests",
     "prs": "pull-requests",
@@ -9,8 +21,29 @@
     "pr-reviews": "reviews",
     "reference": "references"
   },
-  "known_wings": ["CommonDataModel", "agentic-perf", "bench-coremark", "bench-hammerdb", "bench-stream", "bench-trafficgen", "codex-cli", "crucible", "crucible-dev-tools", "ephemeral-buffer-mcp", "krister-setup", "linux-dataplane-accelerator", "multiplex", "rickshaw", "tool-bpf"],
+  "known_wings": [
+    "CommonDataModel",
+    "agentic-perf",
+    "bench-coremark",
+    "bench-hammerdb",
+    "bench-stream",
+    "bench-trafficgen",
+    "codex-cli",
+    "crucible",
+    "crucible-dev-tools",
+    "ephemeral-buffer-mcp",
+    "krister-setup",
+    "linux-dataplane-accelerator",
+    "multiplex",
+    "rickshaw",
+    "tool-bpf"
+  ],
   "agent_wing_pattern": "^wing_[a-z0-9][a-z0-9_-]*$",
-  "known_agents": ["codex", "claude", "antigravity"],
+  "known_agents": [
+    "codex",
+    "claude",
+    "antigravity",
+    "opencode"
+  ],
   "duplicate_threshold": 0.9
 }
