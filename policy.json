@@ -22,21 +22,20 @@
     "reference": "references"
   },
   "known_wings": [
-    "CommonDataModel",
-    "agentic-perf",
-    "bench-coremark",
-    "bench-hammerdb",
-    "bench-stream",
-    "bench-trafficgen",
-    "codex-cli",
+    "agentic_perf",
+    "bench_coremark",
+    "bench_hammerdb",
+    "bench_stream",
+    "bench_trafficgen",
+    "commondatamodel",
     "crucible",
-    "crucible-dev-tools",
-    "ephemeral-buffer-mcp",
-    "krister-setup",
-    "linux-dataplane-accelerator",
+    "crucible_dev_tools",
+    "ephemeral_buffer_mcp",
+    "krister_setup",
+    "linux_dataplane_accelerator",
     "multiplex",
     "rickshaw",
-    "tool-bpf"
+    "tool_bpf"
   ],
   "agent_wing_pattern": "^wing_[a-z0-9][a-z0-9_-]*$",
   "known_agents": [

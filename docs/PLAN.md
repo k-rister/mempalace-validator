@@ -228,3 +228,16 @@ action/tool/wing; used by the periodic audit (CLAUDE.md maintenance procedure).
   proxy strips its own minted session ids before forwarding (upstream is
   sessionless). check_duplicate ~0.1s warm (first call in a session can be
   slow — approval/semantic-index overhead, not proxy latency).
+
+## 2026-12-02: adopt mempalace 3.12 wing slugs (underscore canonical)
+
+mempalace 3.12.0 routes every write (CLI, MCP, mining, hooks) through
+`config.normalize_wing_name` (lowercase; spaces/hyphens -> `_`), so wings are
+stored in underscore form and legacy hyphenated wings silently split. The
+validator now mirrors that function (`proxy.normalize_wing_name`) and matches
+`known_wings` on the engine's stored form: legacy spellings of an allowed wing
+are accepted, new names are judged by their stored slug, and the agent-wing
+pattern still applies to the raw name. `known_wings` moved to underscore
+spellings and dropped `codex-cli` (its drawers were re-homed to
+`krister_setup`). Re-sync the mirror when mempalace upgrades; behavior is
+pinned by `tests/test_policy.py`.

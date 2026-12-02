@@ -29,13 +29,34 @@ def test_decide_room_unknown():
 
 def test_decide_wing():
     assert proxy.decide_wing("crucible", DATA) == ("allow", "crucible")
-    assert proxy.decide_wing("agentic-perf", DATA) == ("allow", "agentic-perf")
+    assert proxy.decide_wing("agentic-perf", DATA) == ("allow", "agentic_perf")
     assert proxy.decide_wing("wing_codex", DATA) == ("agent-auto", "wing_codex")
     assert proxy.decide_wing("wing_new-agent_2", DATA) == ("agent-auto", "wing_new-agent_2")
     assert proxy.decide_wing("wing_GPT-5", DATA)[0] == "reject"      # capitalization variant
     assert proxy.decide_wing("gpt-5.5", DATA)[0] == "reject"          # model version
     assert proxy.decide_wing("task-2026-10", DATA)[0] == "reject"     # temporary session
     assert proxy.decide_wing(None, DATA) == ("none", None)
+
+
+def test_decide_wing_normalization():
+    # the engine (mempalace 3.12+) stores normalize_wing_name(wing); the
+    # validator must judge the stored form so legacy spellings of allowed
+    # wings pass and new names are judged by their stored slug
+    assert proxy.normalize_wing_name("krister-setup") == "krister_setup"
+    assert proxy.normalize_wing_name("CommonDataModel") == "commondatamodel"
+    # installed 3.12.0 strips edge separators but keeps interior runs
+    # (develop collapses them; re-sync this expectation on upgrade)
+    assert proxy.normalize_wing_name("  my  proj ") == "my__proj"
+    assert proxy.decide_wing("krister-setup", DATA) == ("allow", "krister_setup")
+    assert proxy.decide_wing("CommonDataModel", DATA) == ("allow", "commondatamodel")
+    assert proxy.decide_wing("ephemeral-buffer-mcp", DATA) == ("allow", "ephemeral_buffer_mcp")
+    assert proxy.decide_wing("krister_setup", DATA) == ("allow", "krister_setup")
+    assert proxy.decide_wing("brand-new-proj", DATA)[0] == "reject"
+    assert proxy.decide_wing("brand_new_proj", DATA)[0] == "reject"
+    # codex-cli wing was re-homed into krister_setup (2026-12-02 migration)
+    assert proxy.decide_wing("codex-cli", DATA)[0] == "reject"
+    # agent-wing pattern still applies to the raw name
+    assert proxy.decide_wing("wing_GPT-5", DATA)[0] == "reject"
 
 
 def test_add_drawer_normalizes():

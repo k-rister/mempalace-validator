@@ -99,12 +99,31 @@ def decide_room(room, data):
     return ("reject", None)
 
 
+def normalize_wing_name(name):
+    """Mirror of mempalace 3.12 config.normalize_wing_name: the engine
+    stores this slug for every write, so the validator judges the stored
+    form, not the requested spelling. Re-sync this mirror when mempalace
+    upgrades (behavior pinned by tests/test_policy.py)."""
+    slug = name.lower().replace(" ", "_").replace("-", "_")
+    slug = re.sub(r"[^\w.']+", "_", slug)
+    slug = re.sub(r"\.{2,}", ".", slug)
+    return slug[:120].strip("_.'")
+
+
 def decide_wing(wing, data):
-    """Return (verdict, wing). verdict in allow|agent-auto|reject|none."""
+    """Return (verdict, wing). verdict in allow|agent-auto|reject|none.
+
+    Known wings are matched on the engine's stored form (the
+    normalize_wing_name slug), so legacy/hyphenated spellings of an allowed
+    wing pass while new names are judged by the slug they will be stored
+    under. The agent-wing pattern still applies to the raw name, so
+    malformed agent wings (e.g. capitalization variants) are rejected.
+    """
     if not wing:
         return ("none", None)
-    if wing in set(data.get("known_wings", [])):
-        return ("allow", wing)
+    stored = normalize_wing_name(wing) or wing
+    if stored in set(data.get("known_wings", [])):
+        return ("allow", stored)
     pattern = data.get("agent_wing_pattern", r"^wing_[a-z0-9][a-z0-9_-]*$")
     if re.fullmatch(pattern, wing):
         return ("agent-auto", wing)
@@ -128,14 +147,20 @@ def _room_error(room, data):
 
 
 def _wing_error(wing, data):
-    return "\n".join([
+    lines = [
         "MEMPALACE VALIDATOR: write rejected (unknown wing)",
         f"offending value: {wing!r}",
+    ]
+    stored = normalize_wing_name(wing) if wing else None
+    if stored and stored != wing:
+        lines.append(f"engine would store it as: {stored!r}")
+    lines += [
         "known wings: " + ", ".join(sorted(data.get("known_wings", []))),
         f"agent diary wings must match: {data.get('agent_wing_pattern')}",
         "action: new project wings require a real project identity; add the "
-        f"wing to {POLICY_PATH} after human review.",
-    ])
+        f"stored wing to {POLICY_PATH} after human review.",
+    ]
+    return "\n".join(lines)
 
 
 def validate_call(name, args, data):
