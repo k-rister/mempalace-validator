@@ -33,6 +33,7 @@
     "ephemeral_buffer_mcp",
     "krister_setup",
     "linux_dataplane_accelerator",
+    "mempalace",
     "multiplex",
     "rickshaw",
     "tool_bpf"
